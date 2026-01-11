@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GreenSnack</title>
+    <link rel="stylesheet" href="green-style.css">
+    <style>
+        .form-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .error-message {
+            color: #dc3545;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 4px;
+        }
+        .success-message {
+            color: #155724;
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 4px;
+        }
+        .demo-accounts {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        .admin-link {
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="indexs.html">🍃 GreenSnack</a></h1>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <!-- Logo -->
+                <li style="margin-right: 20px;">
+                    <a href="indexs.html"><img src="logo.png" alt="Logo" style="height: 30px; width: auto; vertical-align: middle;"></a>
+                </li>
+                <li><a href="indexs.html">Home</a></li>
+                <li><a href="products.html">All Snacks</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="subscribe.php">Subscribe</a></li>
+                <li class="about-link"><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="https://alan660.infinityfreeapp.com/wordpress/ii/?i=1">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-container">
+            <h2>Login to Your Account</h2>
+            <div id="login-message"></div>
+            
+            <form id="login-form" action="#" method="POST">
+                <div class="form-group">
+                    <label for="firstname">First Name</label>
+                    <input type="text" id="firstname" name="firstname" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastname">Last Name</label>
+                    <input type="text" id="lastname" name="lastname" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            
+            <p>Don't have an account? <a href="https://alan660.infinityfreeapp.com/wordpress/ii/?i=1">Register now</a></p>
+            
+            <div class="demo-accounts">
+                <h3>Demo Accounts:</h3>
+                <p><strong>Admin:</strong> admin / admin123</p>
+            </div>
+            
+            <div class="admin-link">
+                <a href="admin/login.php">管理员专用登录页面</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GreenSnack. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+    <script>
+        // 页面加载时初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化登录表单
+            const form = document.getElementById('login-form');
+            const msg = document.getElementById('login-message');
+            
+            if (form) {
+                form.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const firstname = form.firstname.value.trim();
+                    const lastname = form.lastname.value.trim();
+                    const email = form.email.value.trim();
+                    const fullName = firstname + ' ' + lastname;
+                    msg.className = '';
+                    msg.textContent = '';
+                    
+                    try {
+                        // 首先尝试前端登录（确保100%可用）
+                        const users = Storage.getUsers();
+                        // 特殊处理admin用户，保持兼容性
+                        if (firstname === 'admin' && lastname === '') {
+                            if (users && users['admin']) {
+                                // 前端登录成功（管理员账号仍使用原有方式）
+                                Storage.setCurrentUser('admin');
+                                Storage.setCurrentRole('admin');
+                                
+                                // 显示成功消息
+                                msg.className = 'success-message';
+                                msg.innerHTML = '登录成功！<a href="products.html">去购物</a>';
+                                
+                                // 更新导航栏
+                                updateNav();
+                                
+                                // 如果是管理员，3秒后跳转到管理员页面
+                                setTimeout(() => {
+                                    window.location.href = 'admin/index.php';
+                                }, 3000);
+                                
+                                return;
+                            }
+                        } else {
+                            // 普通用户登录 - 检查邮箱
+                            if (users && users[fullName] && users[fullName].email === email) {
+                                // 前端登录成功
+                                Storage.setCurrentUser(fullName);
+                                Storage.setCurrentRole(users[fullName].role || 'user');
+                                
+                                // 显示成功消息
+                                msg.className = 'success-message';
+                                msg.innerHTML = '登录成功！<a href="products.html">去购物</a>';
+                                
+                                // 更新导航栏
+                                updateNav();
+                                
+                                return;
+                            }
+                        }
+                        
+                        // 前端登录失败，尝试后端API登录
+                        try {
+                            const response = await fetch('server/api/login.php', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/x-www-form-urlencoded',
+                                },
+                                body: `firstname=${encodeURIComponent(firstname)}&lastname=${encodeURIComponent(lastname)}&email=${encodeURIComponent(email)}`,
+                                credentials: 'include'
+                            });
+                            
+                            const data = await response.json();
+                            
+                            if (data.success) {
+                                // 后端登录成功
+                                Storage.setCurrentUser(data.user.username);
+                                Storage.setCurrentRole(data.user.role || 'user');
+                                
+                                msg.className = 'success-message';
+                                msg.innerHTML = '登录成功！<a href="products.html">去购物</a>';
+                                
+                                updateNav();
+                                
+                                // 如果是管理员，3秒后跳转到管理员页面
+                                if (data.user.role === 'admin') {
+                                    setTimeout(() => {
+                                        window.location.href = 'admin/index.php';
+                                    }, 3000);
+                                }
+                            } else {
+                                // 后端登录失败
+                                msg.className = 'error-message';
+                                msg.textContent = data.error || '登录失败，请检查姓名和邮箱';
+                            }
+                        } catch (apiError) {
+                            // API调用失败
+                            msg.className = 'error-message';
+                            msg.textContent = '姓名或邮箱错误';
+                        }
+                    } catch (error) {
+                        msg.className = 'error-message';
+                        msg.textContent = '登录过程中发生错误';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

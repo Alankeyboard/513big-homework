@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>app.js加载测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>app.js加载测试</h1>
+    
+    <div id="loading">正在加载app.js...</div>
+    
+    <div id="results">
+        <h2>测试结果</h2>
+        <div id="load-status" class="info">-</div>
+        <div id="initForum-status" class="info">-</div>
+        <div id="backend-status" class="info">-</div>
+    </div>
+
+    <script>
+        // 检查DOMContentLoaded事件
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOMContentLoaded事件触发');
+            
+            // 动态加载app.js
+            const script = document.createElement('script');
+            script.src = 'app.js';
+            script.async = true;
+            
+            script.onload = function() {
+                console.log('app.js加载成功');
+                document.getElementById('loading').innerHTML = '<span class="success">app.js加载成功</span>';
+                checkFunctions();
+            };
+            
+            script.onerror = function() {
+                console.error('app.js加载失败');
+                document.getElementById('loading').innerHTML = '<span class="error">app.js加载失败</span>';
+                document.getElementById('load-status').innerHTML = '<span class="error">app.js加载失败</span>';
+            };
+            
+            document.head.appendChild(script);
+        });
+        
+        function checkFunctions() {
+            // 检查initForum函数
+            if (typeof initForum === 'function') {
+                document.getElementById('initForum-status').innerHTML = '<span class="success">✓ initForum函数存在</span>';
+                console.log('initForum函数存在');
+            } else {
+                document.getElementById('initForum-status').innerHTML = '<span class="error">✗ initForum函数不存在</span>';
+                console.error('initForum函数不存在');
+            }
+            
+            // 检查Backend对象
+            if (typeof Backend !== 'undefined') {
+                document.getElementById('backend-status').innerHTML = '<span class="success">✓ Backend对象存在</span>';
+                console.log('Backend对象存在');
+                
+                // 检查Backend的方法
+                if (typeof Backend.getForumPosts === 'function') {
+                    document.getElementById('backend-status').innerHTML += '<br><span class="success">✓ Backend.getForumPosts方法存在</span>';
+                    console.log('Backend.getForumPosts方法存在');
+                } else {
+                    document.getElementById('backend-status').innerHTML += '<br><span class="error">✗ Backend.getForumPosts方法不存在</span>';
+                    console.error('Backend.getForumPosts方法不存在');
+                }
+                
+                if (typeof Backend.createForumPost === 'function') {
+                    document.getElementById('backend-status').innerHTML += '<br><span class="success">✓ Backend.createForumPost方法存在</span>';
+                    console.log('Backend.createForumPost方法存在');
+                } else {
+                    document.getElementById('backend-status').innerHTML += '<br><span class="error">✗ Backend.createForumPost方法不存在</span>';
+                    console.error('Backend.createForumPost方法不存在');
+                }
+            } else {
+                document.getElementById('backend-status').innerHTML = '<span class="error">✗ Backend对象不存在</span>';
+                console.error('Backend对象不存在');
+            }
+        }
+    </script>
+</body>
+</html>

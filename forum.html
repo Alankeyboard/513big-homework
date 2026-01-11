@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum - GreenSnack</title>
+    <link rel="stylesheet" href="green-style.css">
+    <style>
+        .forum-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .post-form {
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .post-form h2 {
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #218838;
+        }
+        
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .posts-list {
+            margin-top: 2rem;
+        }
+        
+        .posts-list h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+        
+        .post-item {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+            border-left: 4px solid #28a745;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .post-title {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .post-meta {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .post-content {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .no-posts {
+            text-align: center;
+            padding: 3rem;
+            color: #777;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .login-prompt {
+            text-align: center;
+            padding: 2rem;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+        
+        .login-prompt a {
+            color: #28a745;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .login-prompt a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🍃 GreenSnack</h1>
+            <p>Fresh & healthy snacks for your green lifestyle</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <!-- Logo -->
+                <li style="margin-right: 20px;">
+                    <a href="indexs.html"><img src="logo.png" alt="Logo" style="height: 30px; width: auto; vertical-align: middle;"></a>
+                </li>
+                <li><a href="indexs.html">Home</a></li>
+                <li><a href="products.html">All Snacks</a></li>
+                <li><a href="products.html?category=Nuts">Nuts & Seeds</a></li>
+                <li><a href="products.html?category=Fruits">Dried Fruits</a></li>
+                <li><a href="products.html?category=Candy">Candy & Sweets</a></li>
+                <li><a href="products.html?category=Puffed">Puffed Foods</a></li>
+                <li class="about-link"><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register_new.php">Register</a></li>
+                <li><a href="forum.html" class="active">Forum</a></li>
+                <li><a href="subscribe.php">Subscribe</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="forum-container">
+        <h1>GreenSnack Forum</h1>
+        <p>Share your thoughts, questions, and experiences with other GreenSnack enthusiasts!</p>
+
+        <!-- Post Form (Only visible to logged-in users) -->
+        <div id="post-form-container">
+            <div class="post-form">
+                <h2>Create a New Post</h2>
+                <form id="post-form">
+                    <div class="form-group">
+                        <label for="post-title">Title</label>
+                        <input type="text" id="post-title" name="title" required placeholder="Enter post title...">
+                    </div>
+                    <div class="form-group">
+                        <label for="post-content">Content</label>
+                        <textarea id="post-content" name="content" required placeholder="Share your thoughts..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Post</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Posts List -->
+        <div class="posts-list">
+            <h2>Recent Posts</h2>
+            <div id="posts-container">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GreenSnack. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="forum_app.js"></script>
+</body>
+</html>

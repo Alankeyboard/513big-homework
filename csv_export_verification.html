@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV导出功能验证</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .test-section {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>CSV导出功能修复验证</h1>
+    
+    <div class="test-section">
+        <h2>修复总结</h2>
+        <table>
+            <tr>
+                <th>修复项</th>
+                <th>状态</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>respond()函数参数顺序</td>
+                <td class="success">✓ 已修复</td>
+                <td>修正了export_customer_profile_csv.php中respond()函数的参数顺序错误</td>
+            </tr>
+            <tr>
+                <td>Db::query_one()方法</td>
+                <td class="success">✓ 已修复</td>
+                <td>为Db.php添加了缺失的query_one()方法</td>
+            </tr>
+            <tr>
+                <td>users表字段名</td>
+                <td class="success">✓ 已修复</td>
+                <td>将错误的'user_id'字段名修正为正确的'id'</td>
+            </tr>
+            <tr>
+                <td>产品分类查询</td>
+                <td class="success">✓ 已修复</td>
+                <td>将p.category修正为c.name as category，并添加categories表关联</td>
+            </tr>
+            <tr>
+                <td>PHP扩展配置</td>
+                <td class="success">✓ 已修复</td>
+                <td>启用了extension_dir配置，解决了动态库加载问题</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="test-section">
+        <h2>功能测试</h2>
+        <p>点击以下链接测试CSV导出功能：</p>
+        <ul>
+            <li><a href="http://localhost:8080/test_csv_download.php?type=customer" target="_blank">下载用户分析CSV</a></li>
+            <li><a href="http://localhost:8080/test_csv_download.php?type=sales" target="_blank">下载销售分析CSV</a></li>
+            <li><a href="http://localhost:8080/test_csv_download.php?type=satisfaction" target="_blank">下载满意度分析CSV</a></li>
+        </ul>
+        <p>或者访问完整的测试页面：</p>
+        <p><a href="http://localhost:8080/test_csv_download.php" target="_blank">CSV导出功能测试页面</a></p>
+    </div>
+    
+    <div class="test-section">
+        <h2>注意事项</h2>
+        <p><strong>数据库连接说明：</strong>当前环境无法连接到远程数据库服务器（sql101.infinityfree.com），这是由于网络限制导致的，而非代码问题。</p>
+        <p><strong>测试数据：</strong>提供的测试链接使用模拟数据演示CSV导出功能，实际功能需要在能够连接到数据库的环境中使用。</p>
+        <p><strong>服务器地址：</strong>Web服务器已在 <a href="http://localhost:8080" target="_blank">http://localhost:8080</a> 启动</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>技术支持</h2>
+        <p>如遇到问题，请检查以下几点：</p>
+        <ul>
+            <li>确保PHP服务器正在运行</li>
+            <li>检查数据库配置是否正确</li>
+            <li>确认PHP的PDO MySQL驱动已正确安装和启用</li>
+        </ul>
+    </div>
+</body>
+</html>

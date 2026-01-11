@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .post-form { margin-bottom: 20px; padding: 20px; border: 1px solid #ccc; }
+        .posts-list { margin-top: 20px; }
+        .post-item { margin-bottom: 10px; padding: 10px; border: 1px solid #eee; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Forum Test</h1>
+        
+        <!-- Post Form -->
+        <div id="post-form-container">
+            <div class="post-form">
+                <h2>Create a New Post</h2>
+                <form id="post-form">
+                    <div>
+                        <label for="post-title">Title</label>
+                        <input type="text" id="post-title" name="title" required>
+                    </div>
+                    <div>
+                        <label for="post-content">Content</label>
+                        <textarea id="post-content" name="content" required></textarea>
+                    </div>
+                    <button type="submit">Post</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Posts List -->
+        <div class="posts-list">
+            <h2>Recent Posts</h2>
+            <div id="posts-container">
+                <!-- Posts will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Test Results -->
+        <div id="test-results" style="margin-top: 20px; padding: 10px; border: 1px solid #ccc;">
+            <h3>Test Results</h3>
+            <div id="app-js-status">-</div>
+            <div id="initForum-status">-</div>
+            <div id="backend-status">-</div>
+        </div>
+    </div>
+
+    <script>
+        // 检查app.js是否加载成功
+        window.addEventListener('load', function() {
+            console.log('Window loaded');
+            
+            // 检查initForum函数
+            if (typeof initForum === 'function') {
+                document.getElementById('initForum-status').innerHTML = '<span class="success">✓ initForum function exists</span>';
+                console.log('initForum function exists');
+            } else {
+                document.getElementById('initForum-status').innerHTML = '<span class="error">✗ initForum function does not exist</span>';
+                console.error('initForum function does not exist');
+            }
+            
+            // 检查Backend对象
+            if (typeof Backend !== 'undefined') {
+                document.getElementById('backend-status').innerHTML = '<span class="success">✓ Backend object exists</span>';
+                console.log('Backend object exists');
+            } else {
+                document.getElementById('backend-status').innerHTML = '<span class="error">✗ Backend object does not exist</span>';
+                console.error('Backend object does not exist');
+            }
+        });
+
+        // 动态加载app.js
+        const script = document.createElement('script');
+        script.src = 'app.js';
+        script.async = false;
+        
+        script.onload = function() {
+            document.getElementById('app-js-status').innerHTML = '<span class="success">✓ app.js loaded successfully</span>';
+            console.log('app.js loaded successfully');
+            
+            // 尝试初始化论坛
+            try {
+                if (typeof initForum === 'function') {
+                    console.log('Calling initForum...');
+                    initForum();
+                }
+            } catch (error) {
+                console.error('Error calling initForum:', error);
+            }
+        };
+        
+        script.onerror = function() {
+            document.getElementById('app-js-status').innerHTML = '<span class="error">✗ app.js failed to load</span>';
+            console.error('app.js failed to load');
+        };
+        
+        document.head.appendChild(script);
+    </script>
+</body>
+</html>

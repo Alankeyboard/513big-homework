@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建论坛数据库表</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background-color: #218838;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>创建论坛数据库表</h1>
+        <p>点击下面的按钮创建论坛功能所需的数据库表。</p>
+        <p>这个操作将创建两个表：</p>
+        <ul>
+            <li>forum_posts - 用于存储论坛帖子</li>
+            <li>forum_comments - 用于存储帖子评论</li>
+        </ul>
+        <p>创建完成后，您就可以在论坛页面上发布和查看帖子了。</p>
+        
+        <a href="db/create_forum_tables.php" class="btn">创建数据库表</a>
+        
+        <div class="result">
+            <h3>说明：</h3>
+            <p>1. 如果您看到"论坛表创建成功！"的消息，说明表已经成功创建。</p>
+            <p>2. 如果您看到数据库错误，可能是数据库连接配置有问题，请检查server/config.php文件。</p>
+            <p>3. 创建表后，您需要刷新论坛页面才能看到最新的更改。</p>
+        </div>
+    </div>
+</body>
+</html>

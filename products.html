@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Snacks - GreenSnack</title>
+    <link rel="stylesheet" href="green-style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="indexs.html">🍃 GreenSnack</a></h1>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <!-- Logo -->
+                <li style="margin-right: 20px;">
+                    <a href="indexs.html"><img src="logo.png" alt="Logo" style="height: 30px; width: auto; vertical-align: middle;"></a>
+                </li>
+                <li><a href="indexs.html">Home</a></li>
+                <li><a href="products.html">All Snacks</a></li>
+                <li><a href="products.html?category=Nuts">Nuts & Seeds</a></li>
+                <li><a href="products.html?category=Fruits">Dried Fruits</a></li>
+                <li><a href="products.html?category=Candy">Candy & Sweets</a></li>
+                <li><a href="products.html?category=Puffed">Puffed Foods</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="subscribe.php">Subscribe</a></li>
+                <li class="about-link"><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="https://alan660.infinityfreeapp.com/wordpress/ii/?i=1">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2>All Snacks</h2>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <h3>🌰 Premium Mixed Nuts</h3>
+                <p class="description">Various nuts mixed, nutritious and crispy</p>
+                <p class="price">$5.99</p>
+                <p class="inventory">Stock: 100</p>
+                <div class="product-actions">
+                    <a href="product.php?id=1" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="100" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card">
+                <h3>🍎 Natural Apple Chips</h3>
+                <p class="description">Naturally dried apples, preserving original flavor</p>
+                <p class="price">$3.99</p>
+                <p class="inventory">Stock: 80</p>
+                <div class="product-actions">
+                    <a href="product.php?id=2" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="80" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card">
+                <h3>🍬 Handmade Fruit Gummies</h3>
+                <p class="description">Handcrafted, rich fruit flavor, soft and chewy</p>
+                <p class="price">$2.99</p>
+                <p class="inventory">Stock: 120</p>
+                <div class="product-actions">
+                    <a href="product.php?id=3" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="120" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card">
+                <h3>🍿 Low Salt Popcorn</h3>
+                <p class="description">Low salt formula, healthy and delicious, crispy texture</p>
+                <p class="price">$2.49</p>
+                <p class="inventory">Stock: 150</p>
+                <div class="product-actions">
+                    <a href="product.php?id=4" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="150" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 5 -->
+            <div class="product-card">
+                <h3>🍇 Raisin Gift Box</h3>
+                <p class="description">Xinjiang specialty, naturally dried, sweet and delicious</p>
+                <p class="price">$4.99</p>
+                <p class="inventory">Stock: 70</p>
+                <div class="product-actions">
+                    <a href="product.php?id=5" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="70" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 6 -->
+            <div class="product-card">
+                <h3>🍫 Dark Chocolate Nut Bar</h3>
+                <p class="description">70% cocoa content, combined with nuts, nutritious and healthy</p>
+                <p class="price">$4.49</p>
+                <p class="inventory">Stock: 90</p>
+                <div class="product-actions">
+                    <a href="product.php?id=6" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="90" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 7 -->
+            <div class="product-card">
+                <h3>🥜 Roasted Cashews</h3>
+                <p class="description">Lightly salted roasted cashews with perfect crunch</p>
+                <p class="price">$5.49</p>
+                <p class="inventory">Stock: 110</p>
+                <div class="product-actions">
+                    <a href="product.php?id=7" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="110" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 8 -->
+            <div class="product-card">
+                <h3>🍌 Banana Chips</h3>
+                <p class="description">Crispy banana slices, lightly sweetened</p>
+                <p class="price">$3.29</p>
+                <p class="inventory">Stock: 130</p>
+                <div class="product-actions">
+                    <a href="product.php?id=8" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="130" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 9 -->
+            <div class="product-card">
+                <h3>🍪 Whole Wheat Crackers</h3>
+                <p class="description">Crunchy whole wheat crackers with natural fiber</p>
+                <p class="price">$3.99</p>
+                <p class="inventory">Stock: 85</p>
+                <div class="product-actions">
+                    <a href="product.php?id=9" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="85" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Product 10 -->
+            <div class="product-card">
+                <h3>🍯 Honey Roasted Peanuts</h3>
+                <p class="description">Sweet and savory peanuts coated with natural honey</p>
+                <p class="price">$4.79</p>
+                <p class="inventory">Stock: 95</p>
+                <div class="product-actions">
+                    <a href="product.php?id=10" class="btn">View Details</a>
+                    <form action="#" method="POST" style="display: inline;">
+                        <input type="number" name="quantity" value="1" min="1" max="95" style="width: 60px;">
+                        <button type="submit" class="btn">Add to Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Food Classifier Section -->
+        <section class="food-classifier">
+            <h2>🍭 Fun Feature: Snack Recognition</h2>
+            <p>Upload a snack picture and see if we can recognize it!</p>
+            
+            <div class="classifier-container">
+                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                <button class="btn" id="upload-btn">Select Image</button>
+                <div id="image-preview" style="margin: 1rem 0; display: none;">
+                    <img id="preview-img" style="max-width: 200px; max-height: 200px; border-radius: 8px;">
+                </div>
+                <button class="btn btn-primary" id="classify-btn" style="display: none;">Identify Snack</button>
+                <div id="classification-result" style="margin-top: 1rem;"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GreenSnack. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Include TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.18.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.0.4"></script>
+    <script src="app.js"></script>
+</body>
+</html>

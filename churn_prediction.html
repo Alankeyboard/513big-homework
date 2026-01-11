@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Prediction System</title>
+    <link rel="stylesheet" href="green-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.3.0/chart.umd.min.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        .module {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .nav-link.active {
+            background-color: #0d6efd !important;
+            color: white !important;
+        }
+        .prediction-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .result.high {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+        .result.medium {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+        }
+        .result.low {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="indexs.html">🍃 GreenSnack</a></h1>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <!-- Logo -->
+                <li style="margin-right: 20px;">
+                    <a href="indexs.html"><img src="logo.png" alt="Logo" style="height: 30px; width: auto; vertical-align: middle;"></a>
+                </li>
+                <li><a href="indexs.html">Home</a></li>
+                <li><a href="products.html">All Snacks</a></li>
+                <li><a href="products.html?category=Nuts">Nuts & Seeds</a></li>
+                <li><a href="products.html?category=Fruits">Dried Fruits</a></li>
+                <li><a href="products.html?category=Candy">Candy & Sweets</a></li>
+                <li><a href="products.html?category=Puffed">Puffed Foods</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="subscribe.php">Subscribe</a></li>
+                <li class="about-link"><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="https://alan660.infinityfreeapp.com/wordpress/ii/?i=1">Register</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="text-center mb-5">Customer Churn Prediction System</h1>
+        
+        <!-- 导航栏 -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light mb-5 rounded shadow">
+            <!-- 导航链接 -->
+            <div class="collapse navbar-collapse justify-content-center">
+                <ul class="nav nav-tabs" style="border-bottom: none;">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#data-exploration">Data Exploration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#modeling">Machine Learning Modeling</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#prediction">Customer Churn Prediction</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#strategies">Strategy Recommendations</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- 内容区域 -->
+        <div class="tab-content">
+            <!-- 数据探索模块 -->
+            <div id="data-exploration" class="tab-pane fade show active">
+                <div class="module">
+                    <h2>Data Exploration</h2>
+                    
+                    <!-- 数据集预览 -->
+                    <div class="mb-5">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3>Dataset Preview</h3>
+                            <button class="btn btn-primary" id="export-csv-btn">Export Full Dataset as CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer Email</th>
+                                        <th>Months as Customer</th>
+                                        <th>Order Count</th>
+                                        <th>Days Since Last Order</th>
+                                        <th>Churn Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 数据可视化 -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Churn Ratio</h3>
+                            <div class="chart-container">
+                                <canvas id="churn-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Feature Correlation</h3>
+                            <div class="chart-container">
+                                <canvas id="correlation-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 机器学习建模模块 -->
+            <div id="modeling" class="tab-pane fade">
+                <div class="module">
+                    <h2>Machine Learning Modeling</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3>Model Training</h3>
+                            <form id="train-form">
+                                <div class="mb-3">
+                                    <label for="test-size" class="form-label">Test Set Ratio</label>
+                                    <input type="number" class="form-control" id="test-size" value="0.2" min="0.1" max="0.5" step="0.1">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="random-state" class="form-label">Random State</label>
+                                    <input type="number" class="form-control" id="random-state" value="42">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Train Model</button>
+                            </form>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h3>Model Evaluation</h3>
+                            <div id="model-metrics"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <h3>Feature Importance</h3>
+                        <div class="chart-container">
+                            <canvas id="feature-importance-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 客户流失预测模块 -->
+            <div id="prediction" class="tab-pane fade">
+                <div class="module">
+                    <h2>Customer Churn Prediction</h2>
+                    
+                    <form id="predict-form" class="prediction-form">
+                        <div class="mb-3">
+                            <label for="months-as-customer" class="form-label">Months as Customer</label>
+                            <input type="number" class="form-control" id="months-as-customer" required min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label for="order-count" class="form-label">Order Count</label>
+                            <input type="number" class="form-control" id="order-count" required min="0">
+                        </div>
+                        <div class="mb-3">
+                            <label for="days-since-last-order" class="form-label">Days Since Last Order</label>
+                            <input type="number" class="form-control" id="days-since-last-order" required min="0">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Predict Churn Probability</button>
+                    </form>
+                    
+                    <div id="prediction-result" class="result" style="display: none;"></div>
+                </div>
+            </div>
+            
+            <!-- 策略建议模块 -->
+            <div id="strategies" class="tab-pane fade">
+                <div class="module">
+                    <h2>Strategy Recommendations</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-danger mb-3">
+                                <div class="card-header">High-Risk Customers</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Urgent Retention Strategies</h5>
+                                    <ul class="list-unstyled">
+                                        <li>• Send personalized retention emails</li>
+                                        <li>• Offer exclusive discount promotions</li>
+                                        <li>• Arrange customer success manager follow-up</li>
+                                        <li>• Provide free upgrade services</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-dark bg-warning mb-3">
+                                <div class="card-header">Medium-Risk Customers</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Preventive Measures</h5>
+                                    <ul class="list-unstyled">
+                                        <li>• Send personalized recommendations</li>
+                                        <li>• Provide loyalty rewards</li>
+                                        <li>• Invite to participate in user surveys</li>
+                                        <li>• Regularly push product updates</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-success mb-3">
+                                <div class="card-header">Low-Risk Customers</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Value-Added Services</h5>
+                                    <ul class="list-unstyled">
+                                        <li>• Recommend premium features</li>
+                                        <li>• Invite to join user community</li>
+                                        <li>• Provide member-exclusive benefits</li>
+                                        <li>• Encourage user sharing and referrals</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GreenSnack. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="churn_prediction.js"></script>
+</body>
+</html>

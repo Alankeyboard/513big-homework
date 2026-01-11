@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Healthy Snack Store</title>
+    <link rel="stylesheet" href="green-style.css">
+</head>
+<body>
+    <header>
+        <h1>Healthy Snack Store</h1>
+        <nav>
+            <ul>
+                <!-- Logo -->
+                <li style="margin-right: 20px;">
+                    <a href="indexs.html"><img src="logo.png" alt="Logo" style="height: 30px; width: auto; vertical-align: middle;"></a>
+                </li>
+                <li><a href="indexs.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="subscribe.php">Subscribe</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register_new.php">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="about-container">
+            <h2>About Us</h2>
+            
+            <div class="about-content">
+                <h3>Our Mission</h3>
+                <p>At Healthy Snack Store, we are dedicated to providing high-quality, nutritious snacks that taste great. We believe that healthy eating should be accessible to everyone, and we strive to offer a wide variety of options to suit all dietary preferences and needs.</p>
+                
+                <h3>Our Story</h3>
+                <p>Founded in 2020, Healthy Snack Store started as a small local business with a passion for healthy living. Over the years, we have grown into a trusted online destination for health-conscious consumers, offering a carefully curated selection of snacks from around the world.</p>
+                
+                <h3>Our Values</h3>
+                <ul>
+                    <li>Quality: We source only the finest ingredients from trusted suppliers</li>
+                    <li>Variety: We offer a diverse range of snacks to cater to different tastes and dietary requirements</li>
+                    <li>Affordability: We believe healthy snacks should be accessible to everyone</li>
+                    <li>Sustainability: We are committed to reducing our environmental impact through eco-friendly packaging and practices</li>
+                </ul>
+            </div>
+            
+            <div class="map-container">
+                <h3>Our Location</h3>
+                <div style="position: relative; width: 800px; height: 600px; margin: 0 auto; text-align: center;">
+                    <!-- 澳大利亚地图SVG -->
+                    <svg width="100%" height="100%" viewBox="50 100 500 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <style>
+                                .ocean { fill: #c9e3f8; }
+                                .land { fill: #f2e6d9; stroke: #8b7355; stroke-width: 1.5; }
+                                .state { fill: none; stroke: #6b5b45; stroke-width: 1; stroke-dasharray: 0; }
+                                .state-border { fill: none; stroke: #a08b73; stroke-width: 0.5; }
+                                .capital { fill: #d7191c; stroke: #ffffff; stroke-width: 1; }
+                                .city { fill: #fdae61; stroke: #ffffff; stroke-width: 1; }
+                                .city-label { font-family: Arial, sans-serif; font-size: 9px; fill: #333; font-weight: bold; }
+                                .land-gradient { fill: url(#landGradient); }
+                                .ocean-gradient { fill: url(#oceanGradient); }
+                            </style>
+                            <!-- 渐变定义 -->
+                            <linearGradient id="landGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f5e9d5;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#e8d5b8;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#c9e3f8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#a3c8e8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <!-- 海洋背景 -->
+                        <rect width="600" height="400" class="ocean-gradient"/>
+                        <!-- 澳大利亚大陆更精确的形状（增加更多细节） -->
+                        <path d="M110,230 Q150,180 190,170 T260,160 Q320,165 370,180 T440,210 Q470,240 490,260 T510,310 Q480,335 430,350 T320,355 Q270,350 230,330 T170,280 Q140,250 110,230 Z" class="land-gradient"/>
+                        <!-- 塔斯马尼亚岛（增加细节） -->
+                        <path d="M230,360 Q245,375 270,375 T300,370 Q320,365 330,355 L325,345 Q315,340 295,340 T265,345 Q250,350 230,360 Z" class="land-gradient"/>
+                        <!-- 主要州和领地边界 -->
+                        <!-- 西澳大利亚州 -->
+                        <path d="M110,230 Q150,220 240,220" class="state"/>
+                        <!-- 北领地 -->
+                        <path d="M240,170 L240,300" class="state"/>
+                        <!-- 昆士兰州 -->
+                        <path d="M240,170 Q280,220 310,220 Q360,220 390,260 L320,315 L240,300" class="state"/>
+                        <!-- 南澳大利亚州 -->
+                        <path d="M240,300 L320,315 L380,320 L380,270" class="state"/>
+                        <!-- 新南威尔士州 -->
+                        <path d="M310,220 Q360,235 390,260 L380,320 L320,315" class="state"/>
+                        <!-- 维多利亚州 -->
+                        <path d="M320,315 L380,320 L380,345 L280,345" class="state"/>
+                        <!-- 南澳大利亚州 - 维多利亚州边界 -->
+                        <path d="M280,345 Q300,340 320,315" class="state"/>
+                        <!-- 增加地理细节：海岸线 -->
+                        <!-- 西澳大利亚州海岸线 -->
+                        <path d="M110,230 Q130,240 150,250" class="state-border"/>
+                        <!-- 昆士兰州海岸线 -->
+                        <path d="M240,170 Q260,190 280,200 Q300,210 320,215" class="state-border"/>
+                        <!-- 新南威尔士州海岸线 -->
+                        <path d="M320,215 Q350,225 380,240 Q400,255 410,270" class="state-border"/>
+                        <!-- 维多利亚州海岸线 -->
+                        <path d="M380,345 Q400,340 420,335" class="state-border"/>
+                        <!-- 主要城市（增加更多城市） -->
+                        <!-- 墨尔本 (首都) -->
+                        <circle cx="300" cy="330" r="4" class="capital"/>
+                        <text x="305" y="335" class="city-label">Melbourne</text>
+                        <!-- 悉尼 -->
+                        <circle cx="350" cy="290" r="3.5" class="city"/>
+                        <text x="355" y="295" class="city-label">Sydney</text>
+                        <!-- 布里斯班 -->
+                        <circle cx="320" cy="250" r="3.5" class="city"/>
+                        <text x="325" y="255" class="city-label">Brisbane</text>
+                        <!-- 珀斯 -->
+                        <circle cx="160" cy="230" r="3.5" class="city"/>
+                        <text x="165" y="235" class="city-label">Perth</text>
+                        <!-- 阿德莱德 -->
+                        <circle cx="300" cy="310" r="3.5" class="city"/>
+                        <text x="305" y="315" class="city-label">Adelaide</text>
+                        <!-- 达尔文 -->
+                        <circle cx="220" cy="190" r="3.5" class="city"/>
+                        <text x="225" y="195" class="city-label">Darwin</text>
+                        <!-- 堪培拉 -->
+                        <circle cx="340" cy="300" r="3.5" class="city"/>
+                        <text x="345" y="305" class="city-label">Canberra</text>
+                        <!-- 增加更多城市 -->
+                        <!-- 黄金海岸 -->
+                        <circle cx="330" cy="260" r="2.5" class="city"/>
+                        <text x="335" y="265" class="city-label" font-size="8px">Gold Coast</text>
+                        <!-- 布里斯班 -->
+                        <circle cx="320" cy="250" r="3.5" class="city"/>
+                        <text x="325" y="255" class="city-label">Brisbane</text>
+                        <!-- 珀斯 -->
+                        <circle cx="160" cy="230" r="3.5" class="city"/>
+                        <text x="165" y="235" class="city-label">Perth</text>
+                        <!-- 阿德莱德 -->
+                        <circle cx="300" cy="310" r="3.5" class="city"/>
+                        <text x="305" y="315" class="city-label">Adelaide</text>
+                        <!-- 达尔文 -->
+                        <circle cx="220" cy="190" r="3.5" class="city"/>
+                        <text x="225" y="195" class="city-label">Darwin</text>
+                        <!-- 霍巴特 -->
+                        <circle cx="260" cy="370" r="2.5" class="city"/>
+                        <text x="265" y="375" class="city-label" font-size="8px">Hobart</text>
+                        <!-- 凯恩斯 -->
+                        <circle cx="270" cy="220" r="2.5" class="city"/>
+                        <text x="275" y="225" class="city-label" font-size="8px">Cairns</text>
+                        <!-- 珀斯以北 -->
+                        <circle cx="140" cy="200" r="2.5" class="city"/>
+                        <text x="145" y="205" class="city-label" font-size="8px">Broome</text>
+                        <!-- 艾丽斯泉 -->
+                        <circle cx="260" cy="260" r="2.5" class="city"/>
+                        <text x="265" y="265" class="city-label" font-size="8px">Alice Springs</text>
+                        <!-- 增加主要河流和山脉（简化表示） -->
+                        <!-- 墨累河 -->
+                        <path d="M380,270 Q360,290 330,300" class="state-border" stroke-dasharray="2,1"/>
+                        <!-- 大分水岭 -->
+                        <path d="M240,170 Q280,200 320,210 Q360,220 390,250" class="state-border" stroke-dasharray="3,1" stroke="#8b7355"/>
+                        <!-- 增加一些岛屿 -->
+                        <!-- 圣诞岛 -->
+                        <circle cx="520,250" r="1.5" class="land"/>
+                        <!-- 科科斯群岛 -->
+                        <circle cx="500,230" r="1" class="land"/>
+                        <!-- 大堡礁（简化表示） -->
+                        <path d="M260,210 Q290,230 330,235 Q360,240 390,255" class="state-border" stroke="#00ff99" stroke-dasharray="1,1"/>
+                        <!-- 增加沙漠区域（简化表示） -->
+                        <path d="M180,250 Q220,240 250,260 Q220,280 190,270 Z" fill="#f5deb3" opacity="0.5"/>
+                        <path d="M280,270 Q310,265 340,285 Q310,300 280,290 Z" fill="#f5deb3" opacity="0.5"/>
+                        <!-- 增加一些湖泊 -->
+                        <circle cx="260,200" r="3" fill="#a3c8e8"/>
+                        <circle cx="310,290" r="2" fill="#a3c8e8"/>
+                        <circle cx="420,320" r="1.5" fill="#a3c8e8"/>
+                    </svg>
+                    <!-- 墨尔本位置标记 -->
+                    <div style="position: absolute; top: 55%; left: 45%; transform: translate(-50%, -50%);">
+                        <div style="width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-bottom: 20px solid #ff0000;"></div>
+                        <div style="background-color: #ff0000; color: white; padding: 5px 10px; border-radius: 4px; font-size: 14px; margin-top: 5px;">Melbourne</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Healthy Snack Store. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
